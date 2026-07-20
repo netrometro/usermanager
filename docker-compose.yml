@@ -1,0 +1,26 @@
+services:
+
+  postgres:
+    image: postgres:latest
+    container_name: usermanager-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: usermanager
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  tomcat:
+    image: tomcat:9.0-jdk8
+    container_name: usermanager-tomcat
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
